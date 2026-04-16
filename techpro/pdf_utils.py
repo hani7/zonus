@@ -33,6 +33,7 @@ def generate_ticket_pdf(ticket):
 
     # Header
     story.append(Paragraph("ZONETECHPRO", title_style))
+    story.append(Spacer(1, 10))
     story.append(Paragraph("Expert en réparation Apple en Algérie", subtitle_style))
     story.append(Paragraph("44 Parc Benomar Local N°5 Kouba, Alger | 0560 989 890", subtitle_style))
     story.append(HRFlowable(width="100%", thickness=2, color=orange, spaceAfter=10))
@@ -77,7 +78,7 @@ def generate_ticket_pdf(ticket):
     # Device info
     story.append(Paragraph("APPAREIL", section_style))
     device_data = [
-        ["Type", ticket.device_type_label],
+        ["Type", ticket.device_type_display],
         ["Modèle", ticket.device_model],
         ["N° de série", ticket.serial_number or "—"],
         ["Type de réparation", ticket.get_repair_type_display()],

@@ -84,6 +84,16 @@ export default function TicketDetailPage() {
     }
   }
 
+  async function handleQuickStatusChange(statusValue) {
+    try {
+      const { data } = await ticketsAPI.updateStatus(id, statusValue, '');
+      setTicket(data);
+      toast.success('Statut mis à jour');
+    } catch {
+      toast.error('Erreur de mise à jour du statut');
+    }
+  }
+
   if (loading) return <div className="loading-center"><div className="spinner" /></div>;
   if (!ticket) return <div className="page-content"><p>Ticket introuvable.</p></div>;
 
@@ -160,6 +170,26 @@ export default function TicketDetailPage() {
             <div>
               <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 8 }}>PROBLÈME DÉCRIT</div>
               <p style={{ fontSize: 14, color: 'var(--text-secondary)', lineHeight: 1.7 }}>{ticket.problem_desc}</p>
+            </div>
+          </div>
+
+          {/* Quick Status Change */}
+          <div className="card">
+            <div className="card-header">
+              <span className="card-title">🔄 Changer le statut (Action rapide)</span>
+            </div>
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+              {STATUS_CHOICES.map(s => (
+                <button
+                  key={s.value}
+                  className={`btn btn-sm ${ticket.status === s.value ? 'btn-primary' : 'btn-secondary'}`}
+                  onClick={() => handleQuickStatusChange(s.value)}
+                  disabled={ticket.status === s.value}
+                  style={ticket.status === s.value ? { opacity: 0.7, cursor: 'default' } : {}}
+                >
+                  {s.label}
+                </button>
+              ))}
             </div>
           </div>
 

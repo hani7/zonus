@@ -103,7 +103,7 @@ class RepairTicketViewSet(viewsets.ModelViewSet):
         serializer = RepairTicketDetailSerializer(ticket, context={'request': request})
         return Response(serializer.data)
 
-    @action(detail=True, methods=['get'], url_path='pdf')
+    @action(detail=True, methods=['get'], url_path='pdf', permission_classes=[AllowAny])
     def download_pdf(self, request, pk=None):
         ticket = self.get_object()
         pdf_buffer = generate_ticket_pdf(ticket)
